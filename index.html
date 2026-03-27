@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intertemporal Approach to Current Account — Simplified</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700;800&family=Noto+Sans+Thai:wght@300;400;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Kanit', 'Noto Sans Thai', sans-serif;
+    background: #0f0f1a;
+    color: #e8e8f0;
+    overflow-x: hidden;
+  }
+
+  /* ─── Hero ─── */
+  .hero {
+    background: linear-gradient(135deg, #1a1a3e 0%, #0d0d2b 50%, #1a0a2e 100%);
+    padding: 80px 40px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle at 30% 40%, rgba(99,102,241,0.12) 0%, transparent 50%),
+                radial-gradient(circle at 70% 60%, rgba(236,72,153,0.08) 0%, transparent 50%);
+    animation: float 20s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(-20px, 20px) rotate(5deg); }
+  }
+  .hero h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #818cf8, #c084fc, #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+    line-height: 1.3;
+  }
+  .hero .subtitle {
+    font-size: 1.15rem;
+    color: #a5a5c0;
+    margin-top: 16px;
+    font-weight: 300;
+    position: relative;
+  }
+  .hero .tag {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 8px 24px;
+    border-radius: 100px;
+    background: rgba(129,140,248,0.15);
+    border: 1px solid rgba(129,140,248,0.3);
+    color: #a5b4fc;
+    font-size: 0.85rem;
+    position: relative;
+  }
+
+  /* ─── Container ─── */
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ─── Section ─── */
+  .section {
+    padding: 60px 0;
+  }
+  .section-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-title .icon {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  /* ─── Big Idea Card ─── */
+  .big-idea {
+    background: linear-gradient(135deg, rgba(99,102,241,0.12), rgba(139,92,246,0.08));
+    border: 1px solid rgba(99,102,241,0.25);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    margin: 40px 0;
+  }
+  .big-idea h2 {
+    font-size: 1.4rem;
+    color: #a5b4fc;
+    margin-bottom: 16px;
+  }
+  .big-idea p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #c8c8e0;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  /* ─── Cards Grid ─── */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+  }
+  .card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 28px;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(129,140,248,0.4);
+  }
+  .card .card-icon {
+    font-size: 2rem;
+    margin-bottom: 14px;
+  }
+  .card h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #e0e0f5;
+  }
+  .card p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #a0a0c0;
+  }
+
+  /* ─── Flow Diagram ─── */
+  .flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 30px 0;
+  }
+  .flow-box {
+    background: rgba(99,102,241,0.1);
+    border: 1px solid rgba(99,102,241,0.3);
+    border-radius: 14px;
+    padding: 18px 24px;
+    text-align: center;
+    min-width: 160px;
+  }
+  .flow-box.accent {
+    background: rgba(236,72,153,0.1);
+    border-color: rgba(236,72,153,0.3);
+  }
+  .flow-box.green {
+    background: rgba(52,211,153,0.1);
+    border-color: rgba(52,211,153,0.3);
+  }
+  .flow-box h4 {
+    font-size: 0.85rem;
+    color: #a5b4fc;
+    margin-bottom: 6px;
+    font-weight: 400;
+  }
+  .flow-box.accent h4 { color: #f9a8d4; }
+  .flow-box.green h4 { color: #6ee7b7; }
+  .flow-box p {
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .flow-arrow {
+    font-size: 1.4rem;
+    color: #555;
+  }
+
+  /* ─── Equation Highlight ─── */
+  .eq-highlight {
+    background: rgba(255,255,255,0.05);
+    border-left: 4px solid #818cf8;
+    border-radius: 0 12px 12px 0;
+    padding: 20px 28px;
+    margin: 24px 0;
+    font-size: 1rem;
+    color: #c8c8e0;
+    line-height: 1.8;
+  }
+  .eq-highlight strong {
+    color: #a5b4fc;
+  }
+
+  /* ─── Scenario Comparison ─── */
+  .scenarios {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-top: 24px;
+  }
+  @media (max-width: 768px) {
+    .scenarios { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 1.8rem; }
+  }
+  .scenario {
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+  }
+  .scenario.temp {
+    background: rgba(251,146,60,0.08);
+    border: 1px solid rgba(251,146,60,0.25);
+  }
+  .scenario.perm {
+    background: rgba(52,211,153,0.08);
+    border: 1px solid rgba(52,211,153,0.25);
+  }
+  .scenario.antic {
+    background: rgba(56,189,248,0.08);
+    border: 1px solid rgba(56,189,248,0.25);
+  }
+  .scenario .emoji { font-size: 2.2rem; margin-bottom: 10px; }
+  .scenario h4 { font-size: 1rem; margin-bottom: 8px; }
+  .scenario.temp h4 { color: #fb923c; }
+  .scenario.perm h4 { color: #34d399; }
+  .scenario.antic h4 { color: #38bdf8; }
+  .scenario p { font-size: 0.88rem; color: #a0a0c0; line-height: 1.7; }
+
+  /* ─── Key Takeaway ─── */
+  .takeaway {
+    background: linear-gradient(135deg, rgba(52,211,153,0.1), rgba(56,189,248,0.08));
+    border: 1px solid rgba(52,211,153,0.25);
+    border-radius: 20px;
+    padding: 40px;
+    margin: 40px 0 60px;
+    text-align: center;
+  }
+  .takeaway h2 {
+    color: #6ee7b7;
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+  }
+  .takeaway p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #c0c0d8;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  /* ─── Divider ─── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(129,140,248,0.3), transparent);
+    margin: 20px 0;
+  }
+
+  /* ─── Footer ─── */
+  .footer {
+    text-align: center;
+    padding: 40px;
+    color: #555;
+    font-size: 0.8rem;
+  }
+
+  /* ─── Timeline ─── */
+  .timeline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin: 30px auto;
+    max-width: 600px;
+  }
+  .timeline-dot {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .timeline-dot.t0 { background: rgba(99,102,241,0.2); border: 2px solid #818cf8; color: #a5b4fc; }
+  .timeline-dot.t1 { background: rgba(236,72,153,0.2); border: 2px solid #ec4899; color: #f9a8d4; }
+  .timeline-dot.t2 { background: rgba(52,211,153,0.2); border: 2px solid #34d399; color: #6ee7b7; }
+  .timeline-line {
+    flex: 1;
+    height: 3px;
+    background: linear-gradient(90deg, rgba(129,140,248,0.5), rgba(236,72,153,0.5));
+    min-width: 60px;
+  }
+  .timeline-line.l2 {
+    background: linear-gradient(90deg, rgba(236,72,153,0.5), rgba(52,211,153,0.5));
+  }
+  .timeline-label {
+    position: absolute;
+    top: -28px;
+    font-size: 0.75rem;
+    color: #888;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<div class="hero">
+  <h1>Intertemporal Approach<br>to Current Account</h1>
+  <p class="subtitle">International Finance theory — explained simply for everyone</p>
+  <span class="tag">No economics degree needed</span>
+</div>
+
+<div class="container">
+
+  <!-- ═══════════════ THE BIG IDEA ═══════════════ -->
+  <div class="big-idea">
+    <h2>The Big Idea</h2>
+    <p>
+      Countries — just like people — make decisions about <strong>spending now vs. saving for later</strong>.
+      The "Current Account" is basically a country's financial scoreboard showing whether it is
+      <strong>earning more from the world</strong> (surplus) or <strong>spending more than it earns</strong> (deficit).
+      This theory says those decisions depend on what a country <strong>expects to happen in the future</strong>.
+    </p>
+  </div>
+
+  <!-- ═══════════════ WHAT IS CURRENT ACCOUNT? ═══════════════ -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:rgba(99,102,241,0.15);">📊</div>
+      What Is the Current Account?
+    </div>
+
+    <div class="flow">
+      <div class="flow-box">
+        <h4>Trade Balance</h4>
+        <p>Exports − Imports</p>
+      </div>
+      <div class="flow-arrow">+</div>
+      <div class="flow-box accent">
+        <h4>Income Balance</h4>
+        <p>Investment earnings</p>
+      </div>
+      <div class="flow-arrow">+</div>
+      <div class="flow-box green">
+        <h4>Transfers</h4>
+        <p>Aid, remittances</p>
+      </div>
+      <div class="flow-arrow">=</div>
+      <div class="flow-box" style="background:rgba(250,204,21,0.1);border-color:rgba(250,204,21,0.3);">
+        <h4>Current Account</h4>
+        <p style="color:#fde047;font-size:1.1rem;">CA</p>
+      </div>
+    </div>
+
+    <div class="eq-highlight">
+      Think of it like your <strong>personal bank statement</strong>: your salary (exports), plus investment returns (income balance),
+      plus gifts from family (transfers), minus everything you spend abroad (imports).
+      If the total is positive, you're saving. If negative, you're borrowing.
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════ TWO-PERIOD MODEL ═══════════════ -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:rgba(236,72,153,0.15);">⏳</div>
+      The Two-Period Story
+    </div>
+
+    <p style="color:#a0a0c0;line-height:1.8;margin-bottom:20px;">
+      Imagine a country's entire economic life is only <strong>2 time periods</strong> — "Today" and "Tomorrow."
+      The country must decide: how much to consume today, and how much to save for tomorrow?
+    </p>
+
+    <div class="timeline">
+      <div class="timeline-dot t0">
+        <span class="timeline-label">Start</span>
+        B₀
+      </div>
+      <div class="timeline-line"></div>
+      <div class="timeline-dot t1">
+        <span class="timeline-label">Period 1 (Today)</span>
+        B₁
+      </div>
+      <div class="timeline-line l2"></div>
+      <div class="timeline-dot t2">
+        <span class="timeline-label">Period 2 (Tomorrow)</span>
+        B₂
+      </div>
+    </div>
+
+    <div class="cards" style="margin-top:30px;">
+      <div class="card">
+        <div class="card-icon">💰</div>
+        <h3>B₀ = Starting Wealth</h3>
+        <p>How much the country owns (or owes) in foreign assets at the beginning. Positive = creditor nation, Negative = debtor nation.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚖️</div>
+        <h3>The Core Rule</h3>
+        <p>Current Account = Savings − Investment. If a country saves more than it invests domestically, it lends the rest to the world (surplus).</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔚</div>
+        <h3>End of the Story</h3>
+        <p>At the end of Period 2, all debts must be settled — B₂ = 0. No one can borrow forever without paying back (Transversality Condition).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════ HOW COUNTRIES CHOOSE ═══════════════ -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:rgba(250,204,21,0.15);">🧠</div>
+      How Countries Choose: Consumption Smoothing
+    </div>
+
+    <div class="eq-highlight">
+      <strong>Key Insight:</strong> Countries (like people) prefer <strong>stable consumption</strong> over time.
+      If you earn $100 today and $0 tomorrow, you'd rather spend $50 each day than feast today and starve tomorrow.
+      This is called <strong>"consumption smoothing."</strong>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">📈</div>
+        <h3>Good Times Today?</h3>
+        <p>If a country earns a lot today, it doesn't spend it all. It saves some (runs a CA surplus) and lends to other countries, so it can maintain spending even when income drops later.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📉</div>
+        <h3>Tough Times Today?</h3>
+        <p>If income is low today but expected to rise, the country borrows from abroad (runs a CA deficit) to keep consumption steady. It pays back later when income improves.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════ THREE SCENARIOS ═══════════════ -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:rgba(139,92,246,0.15);">🎭</div>
+      What Happens When Income Changes?
+    </div>
+
+    <p style="color:#a0a0c0;line-height:1.8;margin-bottom:10px;">
+      The theory predicts very different outcomes depending on whether a change in income is temporary, permanent, or anticipated:
+    </p>
+
+    <div class="scenarios">
+      <div class="scenario temp">
+        <div class="emoji">⚡</div>
+        <h4>Temporary Shock</h4>
+        <p>
+          Income rises <strong>only today</strong> (e.g., a one-time oil windfall).
+          The country saves most of the extra income → <strong>CA improves (surplus)</strong>.
+          It spreads the windfall across both periods.
+        </p>
+      </div>
+      <div class="scenario perm">
+        <div class="emoji">🔄</div>
+        <h4>Permanent Shock</h4>
+        <p>
+          Income rises <strong>today AND tomorrow</strong> (e.g., discovering a new industry).
+          The country spends most of the extra income right away → <strong>CA barely changes</strong>.
+          No need to save when the good times last.
+        </p>
+      </div>
+      <div class="scenario antic">
+        <div class="emoji">🔮</div>
+        <h4>Anticipated Future Shock</h4>
+        <p>
+          Income will rise <strong>only tomorrow</strong> (e.g., a factory being built).
+          The country borrows today against future income → <strong>CA worsens (deficit)</strong>.
+          It starts spending before the money arrives.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════ REAL WORLD ═══════════════ -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:rgba(52,211,153,0.15);">🌍</div>
+      Real-World Analogy
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">🧑‍💼</div>
+        <h3>Country A — The Saver</h3>
+        <p>Exports > Imports and earns income from foreign investments. Runs a CA surplus. Like someone with a good salary who invests abroad. This country is a <strong>creditor</strong> to the world.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎓</div>
+        <h3>Country B — The Borrower</h3>
+        <p>Imports > Exports, borrows from abroad. Runs a CA deficit. Like a student taking loans for future earnings. This country is a <strong>debtor</strong> — but it might be a smart strategy if future income is high.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎁</div>
+        <h3>Country C — Aid Receiver</h3>
+        <p>Gets large net transfers (foreign aid, remittances). Even if trade is weak, the transfers keep the CA looking okay. Like receiving regular gifts from family abroad.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════ THE EULER EQUATION ═══════════════ -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:rgba(244,114,182,0.15);">🎯</div>
+      The Interest Rate Connection
+    </div>
+
+    <div class="eq-highlight">
+      The <strong>world interest rate</strong> acts as the "price" of consuming today vs. tomorrow.
+      A <strong>high interest rate</strong> rewards saving → countries consume less today and run CA surpluses.
+      A <strong>low interest rate</strong> makes borrowing cheap → countries consume more today and run CA deficits.
+    </div>
+
+    <div class="flow">
+      <div class="flow-box">
+        <h4>High Interest Rate</h4>
+        <p>Save more → CA ↑</p>
+      </div>
+      <div class="flow-arrow">⟷</div>
+      <div class="flow-box accent">
+        <h4>Low Interest Rate</h4>
+        <p>Borrow more → CA ↓</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ TAKEAWAY ═══════════════ -->
+  <div class="takeaway">
+    <h2>Key Takeaway</h2>
+    <p>
+      A country's current account isn't just about trade — it reflects <strong>forward-looking decisions</strong>
+      about saving and spending across time. Countries borrow and lend internationally to
+      <strong>smooth their consumption</strong>, just like individuals use savings accounts and loans.
+      Whether a deficit is "good" or "bad" depends entirely on <strong>why</strong> the country is borrowing
+      and what it expects in the future.
+    </p>
+  </div>
+
+</div>
+
+<div class="footer">
+  Summary based on "Intertemporal Approach to Current Account" · Theory of International Finance · Created March 2026
+</div>
+
+</body>
+</html>
